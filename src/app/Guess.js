@@ -1,5 +1,6 @@
 "use client"
 import React, { useState } from 'react';
+import { useGuessstore } from './store';
 
 const Guess = () => {
 
@@ -7,10 +8,19 @@ const Guess = () => {
 
     let randomshot =[0,3,2,5];
 
-    const [randomIndex,setrandomindex]=useState(0);
-    const [options, setoptions] = useState(randomshot);
-    const [score, setscore] = useState(0);
-    const[count,setcount] = useState(1);
+    // const [randomIndex,setrandomindex]=useState(0);
+     const randomind = useGuessstore((state) => state.randomindex);
+     const setrandomind = useGuessstore((state) => state.setrandomindex);
+    // const [options, setoptions] = useState(randomshot);
+    const optionzust = useGuessstore((state)=> state.options);
+    const setoptionzust = useGuessstore((state)=>state.setOptions);
+
+    const scorezust = useGuessstore((state)=>state.score);
+    const setscorezust = useGuessstore((state)=>state.setscore);
+    // const [score, setscore] = useState(0);
+    // const[count,setcount] = useState(1);
+    const countzust = useGuessstore((state)=>state.count);
+     const setcountzust = useGuessstore((state)=>state.setcount);
    
 
     function shuffleArray(arr) {
@@ -51,7 +61,7 @@ const colorchangerr =(colorname,answer)=>{
     // console.log(colorname);
     // console.log(answer);
 
-    setoptions([]);
+    setoptionzust([]);
    
    const numbers = Array.from({ length: 19 }, (_, i) => i + 1);
 
@@ -65,11 +75,11 @@ const randomFour = numbers.slice(0, 4);
 
 // console.log(randomFour);
 const indexnum= randomFour[0];
-setrandomindex(indexnum);
+setrandomind(indexnum);
 
 shuffleArray(randomFour);
 
-setoptions(prev => [...prev, ...randomFour]);
+setoptionzust(prev => [...prev, ...randomFour]);
 // console.log(options);
 
 // console.log(randomFour);
@@ -90,19 +100,19 @@ scorecounter(colorname,answer);
 const scorecounter=(colorname,answer)=>{
     console.log(colorname,answer);
 
-     if(count==11){
+     if(countzust==13){
         return;
     }
-    setcount(prev=> prev+1);
+    setcountzust(prev=> prev+1);
 
    
 
     if(colorname==answer){
-        setscore(prev=>prev+1);
+        setscorezust(prev=>prev+1);
     }
 }
 
-if (count == 11) {
+if (countzust == 13) {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sky-500 via-indigo-600 to-purple-700">
       
@@ -117,7 +127,7 @@ if (count == 11) {
         </p>
 
         <p className="text-5xl font-bold text-white mb-8">
-          {score} <span className="text-2xl font-medium">/ 12</span>
+          {scorezust} <span className="text-2xl font-medium">/ 12</span>
         </p>
 
            <button
@@ -141,7 +151,7 @@ const colorClass = "bg-blue-500";
     <section>
       <div 
         className="w-[400px] h-[400px] mb-5" 
-        style={{ backgroundColor: colors[randomIndex].hex }}
+        style={{ backgroundColor: colors[randomind].hex }}
       >
       </div>
 
@@ -171,10 +181,10 @@ const colorClass = "bg-blue-500";
       <div className='flex flex-col'>
 
               {
-        options?.map((opt,index)=>{
+        optionzust?.map((opt,index)=>{
             return(
                 <button key={index}
-                 onClick={()=>colorchangerr(colors[randomIndex].name,colors[opt].name)}
+                 onClick={()=>colorchangerr(colors[randomind].name,colors[opt].name)}
                 >
                          <div
  
